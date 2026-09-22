@@ -4,7 +4,7 @@ const bcrypt = require('bcryptjs');
 const mongoose = require('mongoose');
 const { products: initialProducts } = require('./seed');
 
-const DATA_DIR = path.join(__dirname, 'data');
+const DATA_DIR = process.env.VERCEL ? path.join('/tmp', 'data') : path.join(__dirname, 'data');
 const PRODUCTS_FILE = path.join(DATA_DIR, 'products.json');
 const USERS_FILE = path.join(DATA_DIR, 'users.json');
 const CARTS_FILE = path.join(DATA_DIR, 'carts.json');
@@ -48,6 +48,20 @@ function generateId() {
 async function initLocalData() {
   if (!fs.existsSync(DATA_DIR)) {
     fs.mkdirSync(DATA_DIR, { recursive: true });
+    const bundledDir = path.join(__dirname, 'data');
+    if (fs.existsSync(bundledDir)) {
+      for (const file of ['products.json', 'users.json', 'carts.json', 'orders.json']) {
+        const src = path.join(bundledDir, file);
+        const dest = path.join(DATA_DIR, file);
+        if (fs.existsSync(src) && !fs.existsSync(dest)) {
+          try {
+            fs.copyFileSync(src, dest);
+          } catch (e) {
+            console.error(`Error copying ${file} to /tmp:`, e.message);
+          }
+        }
+      }
+    }
   }
 
   // Initialize products
