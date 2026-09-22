@@ -1,0 +1,18 @@
+[
+  {
+    "_id": "0000000000000000000admin",
+    "name": "Admin User",
+    "email": "admin@delicious.com",
+    "password": "$2b$10$9wWqgkak/1WUK0/7d7xz/elxUwu5/InKbuIYXbtg/uzOQaWqEFVsy",
+    "isAdmin": true,
+    "createdAt": "2026-09-21T23:24:44.213Z"
+  },
+  {
+    "_id": "6ab1f7d8d0c8e68c4a606b6e",
+    "name": "ff",
+    "email": "ritikbelure1@gmail.com",
+    "password": "$2b$10$SDpH4Bpxn44nlsszXJySnut0HO8bUS1RQ3o5x3swl0POnBIuHDxyu",
+    "isAdmin": false,
+    "createdAt": "2026-09-22T03:36:56.945Z"
+  }
+]

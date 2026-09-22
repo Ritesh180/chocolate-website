@@ -11,11 +11,13 @@ import Checkout from './pages/Checkout';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Profile from './pages/Profile';
+import AddProduct from './pages/AddProduct';
 
-const ProtectedRoute = ({ children }) => {
+const ProtectedRoute = ({ children, adminOnly = false }) => {
   const { user, loading } = useContext(AuthContext);
-  if (loading) return <div>Loading...</div>;
+  if (loading) return <div className="container" style={{ textAlign: 'center', padding: '4rem' }}>Loading...</div>;
   if (!user) return <Navigate to="/login" />;
+  if (adminOnly && !user.isAdmin) return <Navigate to="/shop" />;
   return children;
 };
 
@@ -31,6 +33,11 @@ function App() {
             <Route path="/product/:id" element={<ProductDetail />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/add-product" element={
+              <ProtectedRoute adminOnly={true}>
+                <AddProduct />
+              </ProtectedRoute>
+            } />
             <Route path="/cart" element={
               <ProtectedRoute>
                 <Cart />
@@ -46,6 +53,7 @@ function App() {
                 <Profile />
               </ProtectedRoute>
             } />
+            <Route path="*" element={<Navigate to="/" />} />
           </Routes>
         </main>
         <Footer />
